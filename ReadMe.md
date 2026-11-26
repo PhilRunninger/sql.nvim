@@ -183,7 +183,7 @@ flowchart TD
     Out -->|F5: re-run query| Out
     Out --->|F8| SQL
     SQL <-->|F8| Catalog
-    
+
     subgraph catalog
         Catalog -->|l: actions| Actions
         Actions -->|h: close| Catalog
@@ -212,7 +212,7 @@ Enter the server(s) you are working on and any other connection info needed to l
 
 This shows how to open the Catalog, connect a script to a database, and execute all or part of the script. See [*.sql Buffers](#sql-buffers) for more script-executing keys.
 
-![Basic Query](media/sql.nvim.config.gif)
+![Basic Query](media/sql.nvim.basic.gif)
 
 ### Exploring the Catalog
 
