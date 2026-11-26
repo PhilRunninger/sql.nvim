@@ -164,54 +164,31 @@ Pressing <kbd>F3</kbd> first looks at the WORD (`:h WORD`) under the cursor, and
 
 ## Examples
 
-Here some different ways to use the plugin.
+Here some videos showing different ways to use the plugin.
 
 ### Configuration
 
-1. `:SQL config`
-1. Enter the server(s) you need to work on and any other connection info needed to log in to them. This needs to be done only when adding or removing servers, or updating servers.
+Enter the server(s) you are working on and any other connection info needed to log in to them. This needs to be done only when adding, removing, or updating servers.
 
-![Configuring sql.nvim](media/config.gif)
+![Configuring sql.nvim](media/sql.nvim.config.gif)
 
 ### Basic Query
 
-1. `:SQL new` - Creates a new SQL file.
-1. Write a query.
-1. <kbd>F8</kbd> - Opens the catalog.
-1. <kbd>l</kbd> - Expands the server's tree node.
-1. Move cursor to the database where the query is to be run.
-1. <kbd>Enter</kbd> - Links the server/database to the SQL file.
-1. <kbd>F8</kbd> - Returns focus to the SQL file.
-1. <kbd>F5</kbd> - Runs the query.
-1. Inspect the results.
-1. <kbd>F8</kbd> - Returns focus to the SQL file.
-1. Modify the query.
-1. <kbd>F5</kbd> - Runs the query.
+This shows how to open the Catalog, connect a script to a database, and execute all or part of the script. See [*.sql Buffers](#sql-buffers) for more script-executing keys.
 
-![Basic Query](media/basic.gif)
+![Basic Query](media/sql.nvim.config.gif)
 
 ### Exploring the Catalog
 
-1. From a **SQL** file, <kbd>F8</kbd> - Opens the catalog.
-1. Move cursor to and expand, with <kbd>l</kbd>, the desired server, database, and object type. This requires three separate tree expansions.
-1. Scroll to the database object name.
-1. <kbd>l</kbd> - Expands the tree, showing columns (tables and views) or parameters (functions and stored procedures).
-1. <kbd>l</kbd> - Shows Actions popup for the selected object type.
-1. Move cursor to the desired action.
-1. <kbd>l</kbd> - Creates a new SQL script to do that action.
+A more in-depth look at the Catalog, showing how the Actions menu works.
 
-![Exploring the Datalog](media/catalog.gif)
+![Exploring the Datalog](media/sql.nvim.catalog.gif)
 
 ### Searching
 
-1. From a **SQL** file, <kbd>F8</kbd> - Opens the catalog.
-1. <kbd>l</kbd> - Expands the tree of applicable server and database. This populates the tree under the database, which is necessary for the search to work.
-1. <kbd>F8</kbd> - Returns focus to the SQL file.
-1. Put the cursor on the table name.
-1. <kbd>F3</kbd> - Shows the Search popup. It will show the word under the cursor, and the schema.table derived from the WORD.
-1. <kbd>l</kbd> - Jumps to the catalog where that table exists.
+Searching jumps to an object in the Catalog or to a buffer whose name contains that object name. Not shown in the video is the <kbd>o</kbd> key, which is used to enter a custom search string. Once in the Catalog, use <kbd>n</kbd> or <kbd>N</kbd> to search forward or backward.
 
-![Searching](media/search.gif)
+![Searching](media/sql.nvim.search.gif)
 
 ## Dependencies
 - For running **sqlserver** queries, [sqlcmd.exe](https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-utility?view=sql-server-ver16&tabs=go%2Cwindows&pivots=cs1-cmd) must be installed and in the path. NOTE: This is not the newer Go version.
