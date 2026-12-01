@@ -165,10 +165,12 @@ Pressing <kbd>F3</kbd> first looks at the WORD (`:h WORD`) under the cursor, and
 ### Key Mapping Flow
 
 ```mermaid
----
-config:
-  theme: Dracula
----
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "edgeLabelBackground": "#0000ff"
+  }
+}}%%
 flowchart TD
     SQL["SQL Buffers"]
     Catalog["Catalog"]
@@ -176,24 +178,26 @@ flowchart TD
     Actions["Actions"]
     Search["Search"]
 
-    SQL -->|F5: run file<br/>Shift+F5: run paragraph<br/>Ctrl+F5: run block| Out
+    SQL -->|"Ctrl+F5: run<br/>BEGIN-END block"| Out
+    SQL -->|"Shift+F5: run<br/>paragraph"| Out
+    SQL -->|"F5: run<br/>file/selection"| Out
 
-    Out -->|F5: re-run query| Out
-    Out --->|F8| SQL
-    SQL <-->|F8| Catalog
+    Out -->|"F5: re-run<br/>query"| Out
+    Out --->|"F8"| SQL
 
-    subgraph catalog
-        Catalog -->|l: actions| Actions
-        Actions -->|h: close| Catalog
+    subgraph A["<br/><br/>catalog"]
+        Catalog -->|"l (actions)"| Actions
+        Actions -->|"h (close)"| Catalog
     end
 
-    Out -->|F3| Search
-    SQL -->|F3| Search
-    Catalog -->|F3| Search
-    Search -->|l: buffer| SQL
-    Search -->|l: catalog hit| Catalog
+    Out -->|"F3"| Search
+    SQL -->|"F3"| Search
+    Catalog -->|"F3"| Search
+    Search -->|"l (buffer match)"| SQL
+    Search -->|"l (catalog hit)"| Catalog
 
-    Actions -->|l: new script| SQL
+    Actions -->|"l (new script)"| SQL
+    SQL <-->|"F8"| Catalog
 ```
 
 ## Examples
