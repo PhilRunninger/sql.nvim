@@ -178,8 +178,8 @@ Pressing <kbd>F3</kbd> first looks at the WORD (`:h WORD`) under the cursor, and
     /* Text */
     "textColor":"#c9d1d9",
     "primaryTextColor":"#c9d1d9",
-    "secondaryTextColor":"#c9d1d9",
-    "tertiaryTextColor":"#c9d1d9",
+    "secondaryTextColor":"#09d1d9",
+    "tertiaryTextColor":"#c901d9",
 
     /* Borders */
     "nodeBorder":"#30363d",
@@ -199,8 +199,8 @@ Pressing <kbd>F3</kbd> first looks at the WORD (`:h WORD`) under the cursor, and
 }}%%
 flowchart TD
     SQL["SQL Buffers"]
-    Catalog["Catalog"]
-    Out["Output"]
+    Catalog["⟪SQLCatalog⟫"]
+    Out["⟪SQLOut⟫"]
     Actions["Actions"]
     Search["Search"]
 
@@ -211,7 +211,7 @@ flowchart TD
     Out -->|"F5: re-run<br/>query"| Out
     Out --->|"F8"| SQL
 
-    subgraph A["<br/><br/>catalog"]
+    subgraph A["catalog"]
         Catalog -->|"l (actions)"| Actions
         Actions -->|"h (close)"| Catalog
     end
