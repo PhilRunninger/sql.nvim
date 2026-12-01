@@ -168,8 +168,6 @@ Pressing <kbd>F3</kbd> first looks at the WORD (`:h WORD`) under the cursor, and
 ---
 config:
   theme: Dracula
-  look: neo
-  layout: dagre
 ---
 flowchart TD
     SQL["SQL Buffers"]
