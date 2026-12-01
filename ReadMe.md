@@ -165,9 +165,52 @@ Pressing <kbd>F3</kbd> first looks at the WORD (`:h WORD`) under the cursor, and
 ### Key Mapping Flow
 
 ```mermaid
+%%{init:{
+  "theme":"base",
+  "themeVariables":{
+
+    /* Backgrounds */
+    "background":"#0d1117",
+    "mainBkg":"#161b22",
+    "clusterBkg":"#161b22",
+    "edgeLabelBackground":"#0d1117",
+
+    /* Text */
+    "textColor":"#c9d1d9",
+    "primaryTextColor":"#c9d1d9",
+    "secondaryTextColor":"#c9d1d9",
+    "tertiaryTextColor":"#c9d1d9",
+
+    /* Borders */
+    "nodeBorder":"#30363d",
+    "primaryBorderColor":"#30363d",
+    "secondaryBorderColor":"#30363d",
+    "tertiaryBorderColor":"#30363d",
+    "clusterBorder":"#30363d",
+
+    /* Lines */
+    "lineColor":"#8b949e",
+
+    /* Accent colors */
+    "primaryColor":"#161b22",
+    "secondaryColor":"#1f2937",
+    "tertiaryColor":"#21262d"
+  }
+}}%%
+
+flowchart LR
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Continue]
+    B -->|No| D[Stop]
+```
+
+```mermaid
 %%{init: {
   "theme": "base",
   "themeVariables": {
+    "primaryColor": "#000000"
+    "primaryTextColor": "#ffffff"
+
     "edgeLabelBackground": "#0000ff"
   }
 }}%%
