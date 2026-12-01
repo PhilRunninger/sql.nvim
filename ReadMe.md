@@ -197,23 +197,6 @@ Pressing <kbd>F3</kbd> first looks at the WORD (`:h WORD`) under the cursor, and
     "tertiaryColor":"#21262d"
   }
 }}%%
-
-flowchart LR
-    A[Start] --> B{Decision}
-    B -->|Yes| C[Continue]
-    B -->|No| D[Stop]
-```
-
-```mermaid
-%%{init: {
-  "theme": "base",
-  "themeVariables": {
-    "primaryColor": "#000000"
-    "primaryTextColor": "#ffffff"
-
-    "edgeLabelBackground": "#0000ff"
-  }
-}}%%
 flowchart TD
     SQL["SQL Buffers"]
     Catalog["Catalog"]
