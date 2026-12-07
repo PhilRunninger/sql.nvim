@@ -179,8 +179,8 @@ flowchart TD
     Out ==>|"F5: re-run"| Out
     Out ==>|"F8"| SQL
 
-    Catalog ==>|"l"| Actions
-    Actions ==>|"h"| Catalog
+    Catalog ==>|<kbd>l</kbd>| Actions
+    Actions ==>|<kbd>h</kbd>| Catalog
 
     Out ==>|"F3"| Search
     SQL ==>|"F3"| Search
