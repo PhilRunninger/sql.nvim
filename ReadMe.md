@@ -172,24 +172,24 @@ flowchart TD
     Actions["Actions"]
     Search["Search"]
     
-    SQL ==>|"Ctrl+F5: run<br/>BEGIN-END block"| Out
-    SQL ==>|"Shift+F5: run<br/>paragraph"| Out
-    SQL ==>|"F5: run<br/>file/selection"| Out
+    SQL ==>|" Ctrl+F5: run<br/>BEGIN-END block "| Out
+    SQL ==>|" Shift+F5: run<br/>paragraph "| Out
+    SQL ==>|" F5: run<br/>file/selection "| Out
 
-    Out ==>|"F5: re-run"| Out
-    Out ==>|"F8"| SQL
+    Out ==>|" F5: re-run "| Out
+    Out ==>|" F8 "| SQL
 
-    Catalog ==>|<kbd>l</kbd>| Actions
-    Actions ==>|<kbd>h</kbd>| Catalog
+    Catalog ==>|" l "| Actions
+    Actions ==>|" h "| Catalog
 
-    Out ==>|"F3"| Search
-    SQL ==>|"F3"| Search
-    Catalog ==>|"F3"| Search
-    Search ==>|"l (buffer match)"| SQL
-    Search ==>|"l (catalog hit)"| Catalog
+    Out ==>|" F3 "| Search
+    SQL ==>|" F3 "| Search
+    Catalog ==>|" F3 "| Search
+    Search ==>|" l (buffer match) "| SQL
+    Search ==>|" l (catalog hit) "| Catalog
 
-    Actions ==>|"l"| SQL
-    SQL <==>|"F8"| Catalog
+    Actions ==>|" l "| SQL
+    SQL <==>|" F8 "| Catalog
 ```
 
 ## Examples
