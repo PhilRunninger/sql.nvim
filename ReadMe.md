@@ -165,65 +165,31 @@ Pressing <kbd>F3</kbd> first looks at the WORD (`:h WORD`) under the cursor, and
 ### Key Mapping Flow
 
 ```mermaid
-%%{init:{
-  "theme":"base",
-  "themeVariables":{
-
-    /* Backgrounds */
-    "background":"#0d1117",
-    "mainBkg":"#161b22",
-    "clusterBkg":"#161b22",
-    "edgeLabelBackground":"#0d1117",
-
-    /* Text */
-    "textColor":"#c9d1d9",
-    "primaryTextColor":"#c9d1d9",
-    "secondaryTextColor":"#09d1d9",
-    "tertiaryTextColor":"#c901d9",
-
-    /* Borders */
-    "nodeBorder":"#30363d",
-    "primaryBorderColor":"#30363d",
-    "secondaryBorderColor":"#30363d",
-    "tertiaryBorderColor":"#30363d",
-    "clusterBorder":"#30363d",
-
-    /* Lines */
-    "lineColor":"#8b949e",
-
-    /* Accent colors */
-    "primaryColor":"#161b22",
-    "secondaryColor":"#1f2937",
-    "tertiaryColor":"#21262d"
-  }
-}}%%
 flowchart TD
     SQL["SQL Buffers"]
-    Catalog["⟪SQLCatalog⟫"]
-    Out["⟪SQLOut⟫"]
+    Catalog["Catalog"]
+    Out["Output"]
     Actions["Actions"]
     Search["Search"]
+    
+    SQL ==>|"Ctrl+F5: run<br/>BEGIN-END block"| Out
+    SQL ==>|"Shift+F5: run<br/>paragraph"| Out
+    SQL ==>|"F5: run<br/>file/selection"| Out
 
-    SQL -->|"Ctrl+F5: run<br/>BEGIN-END block"| Out
-    SQL -->|"Shift+F5: run<br/>paragraph"| Out
-    SQL -->|"F5: run<br/>file/selection"| Out
+    Out ==>|"F5: re-run"| Out
+    Out ==>|"F8"| SQL
 
-    Out -->|"F5: re-run<br/>query"| Out
-    Out --->|"F8"| SQL
+    Catalog ==>|"l"| Actions
+    Actions ==>|"h"| Catalog
 
-    subgraph A["catalog"]
-        Catalog -->|"l (actions)"| Actions
-        Actions -->|"h (close)"| Catalog
-    end
+    Out ==>|"F3"| Search
+    SQL ==>|"F3"| Search
+    Catalog ==>|"F3"| Search
+    Search ==>|"l (buffer match)"| SQL
+    Search ==>|"l (catalog hit)"| Catalog
 
-    Out -->|"F3"| Search
-    SQL -->|"F3"| Search
-    Catalog -->|"F3"| Search
-    Search -->|"l (buffer match)"| SQL
-    Search -->|"l (catalog hit)"| Catalog
-
-    Actions -->|"l (new script)"| SQL
-    SQL <-->|"F8"| Catalog
+    Actions ==>|"l"| SQL
+    SQL <==>|"F8"| Catalog
 ```
 
 ## Examples
