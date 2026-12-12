@@ -118,7 +118,8 @@ function! s:MiniAlign() " {{{1
 endfunction
 
 function! s:EasyAlign() " {{{1
-    let timeLimit = sql#settings#alignLimit(sql#state#getConnection(sql#bufnr())[0])
+    let platform = sql#state#getConnection(sql#bufnr())[0]
+    let timeLimit = sql#settings#alignLimit(platform)
     if timeLimit > 0
         normal! G
         while search(s:dividingLine(),'bW') > 0

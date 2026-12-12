@@ -171,7 +171,7 @@ flowchart TD
     Out["Output"]
     Actions["Actions"]
     Search["Search"]
-    
+
     SQL ==>|" Ctrl+F5: run<br/>BEGIN-END block "| Out
     SQL ==>|" Shift+F5: run<br/>paragraph "| Out
     SQL ==>|" F5: run<br/>file/selection "| Out
@@ -194,7 +194,7 @@ flowchart TD
 
 ## Examples
 
-Here some videos showing different ways to use the plugin.
+Here are some videos showing different ways to use the plugin.
 
 ### Configuration
 

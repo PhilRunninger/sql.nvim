@@ -16,8 +16,6 @@ call nvim_buf_set_keymap(0, 'v', '<M-F5>',   ':<C-U>call <SID>PrepAndRunQuery("s
 call nvim_buf_set_keymap(0, 'n', '<F3>',     ':call sql#search#openWindow()<CR>',                        {'noremap':1, 'silent':1})
 call nvim_buf_set_keymap(0, 'n', '<F8>',     ':call sql#bufnr(bufnr())<CR>:call sql#catalog#show()<CR>', {'noremap':1, 'silent':1})
 
-call sql#state#getConnection(bufnr())
-
 call sql#settings#createHighlightGroups()
 
 execute 'setlocal winbar=%{%' . expand('<SID>') . 'sqlWinbar()%}'
@@ -67,7 +65,7 @@ function! RunQuery(delimiter) " {{{1
     call nvim_buf_set_var(sqlOutBufNr, 'csv_delimiter', a:delimiter)
     call nvim_buf_set_var(sqlOutBufNr, 'delimiter', a:delimiter)
     let [platform, server, database] = sql#state#getConnection(sql#bufnr())
-
+    call sql#state#setConnection(bufnr(), [platform, server, database])
     try
         let id = sql#query#run(function('s:RunQueryCallback', [timer]), a:delimiter, platform, server, database)
         call s:MapCancelKey(id)
